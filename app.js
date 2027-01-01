@@ -22,7 +22,7 @@ const sum=ids=>ids.reduce((a,i)=>{const s=D.st[i];if(s){a.n+=s.n;a.c+=s.c;a.ms+=
 const live=k=>W.SKILL.find(s=>s.id===k);
 const look=()=>{document.documentElement.style.setProperty('--z',D.set.z)};look();
 
-// 유형이 나오는 시험. 암산 카드는 두 시험 계산에 모두 쓰인다
+// 유형이 나오는 시험. 암산 연습는 두 시험 계산에 모두 쓰인다
 const EX={tf:'GS',prop:'GS',card:'GS',code:'G',fig:'G',sm:'GS',sd:'GS',ss:'S'},
 exm=e=>`<span class="ex">${e.includes('G')?'<em>GSAT</em>':''}${e.includes('S')?'<em class="s">SKCT</em>':''}</span>`;
 // 밀리초까지 보이는 시간. 1분이 넘으면 1:05.123

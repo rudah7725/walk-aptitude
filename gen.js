@@ -160,7 +160,7 @@ const EQK={price:[10,18,19],work:[3,4],speed:[5,6,7,8,9],salt:[0,1,2],count:[14,
 /* ───── 기존 생성기를 같은 모양으로 ───── */
 const D=self.APT_DRILL,CM=self.APT_CALC.MODE;
 const htm=s=>({h:s}),numOpt=v=>{const s=Number.isInteger(v)?1:10,u=v*s,z=u>=1000?[100,-100,200,-200,10,-10,1000]:u>=100?[10,-10,20,-20,100,-5,5]:[1,-1,2,-2,5,10,-5];return nums(v,SH(z).map(d=>(u+d)/s))};
-// 분수 ↔ 퍼센트 환산은 암산 카드에 있으므로 자료해석에서는 뺀다
+// 분수 ↔ 퍼센트 환산은 암산 연습에 있으므로 자료해석에서는 뺀다
 function calc(m){const p=CM[m].gen('basic');need(!/= (몇 %|어떤 분수)\?/.test(p.prompt||''));const ex=(p.type==='frac'?p.ex.steps:p.ex).filter(s=>s.ok).map(s=>htm(s.t));let r;
  if(p.type==='choice')for(const e of ex){const z=/단순 평균 ([\d.]+)%는 틀림/.exec(e.h);if(z&&+z[1]===parseFloat(p.opts[p.ans]))e.h=e.h.replace(/ 단순 평균.*?틀림/,'')}
  if(p.type==='frac')r={stem:'더 큰 분수는?',o:[`{${c(p.a)}/${c(p.b)}}`,`{${c(p.c)}/${c(p.d)}}`],a:p.ans==='L'?0:1,cols:2,fbig:1};
@@ -176,7 +176,7 @@ const SMT=[['price','손익·할인'],['work','일률'],['speed','거리·속력
 const SKILL=[
 ['tf','조건추리','같은 편인지 모순인지',[['rel','두 진술의 관계',TF.rel,1],['side','편 가르기',TF.side,1],['who','거짓말쟁이 한 명',TF.who,1]]],
 ['prop','명제','GSAT 명제, SKCT 명제',[['gsat','GSAT 명제',()=>P([PRP.concl,PRP.prem])(),1],['skct','SKCT 명제',()=>P([PRP.chain,PRP.cant])(),1]]],
-['card','암산 카드','분수, 제곱, 배수, 조합',[['frac','분수 ↔ 퍼센트',CARD.frac,1],['sq','제곱수',CARD.sq,1],['pow','세제곱과 2의 거듭제곱',()=>CARD.pow(),1],['mult','배수 판정',CARD.mult,1],['comb','순열과 조합 값',CARD.comb,1]]],
+['card','암산 연습','분수, 제곱, 배수, 조합',[['frac','분수 ↔ 퍼센트',CARD.frac,1],['sq','제곱수',CARD.sq,1],['pow','세제곱과 2의 거듭제곱',()=>CARD.pow(),1],['mult','배수 판정',CARD.mult,1],['comb','순열과 조합 값',CARD.comb,1]]],
 ['code','알파벳 순서','도식추리 문자 규칙',[['num','몇 번째 글자',CODE.num,1],['one','한 글자 이동',CODE.one,1],['add','네 글자 이동',CODE.add,1],['swap','자리 바꿈',CODE.swap,1],['two','두 규칙 연속',CODE.two,1]]],
 ['fig','도형 추리','GSAT 3×3 도형추리',[['gsat','도형 추리',()=>WFIG.FX[P(['rot','inv','io','add','add','diag'])](),1]]],
 ['sm','창의수리','식만 고르기, 답까지 풀기',[...SMT.map(([k,n])=>['e-'+k,n,()=>EQ[P(EQK[k])](),1,'식만 고르기']),...SMT.map(([k,n])=>['f-'+k,n,()=>drill('sm-'+k),0,'답까지 풀기'])]],
