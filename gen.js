@@ -174,7 +174,7 @@ const drill=t=>{const q=D.make(D.pickId(t));return{stem:q.stem,body:q.body,o:q.o
 // 유형 목록: id, 이름, 설명, 세부 [id, 이름, 만들기, 걸으며(1)]
 const SMT=[['price','손익·할인'],['work','일률'],['speed','거리·속력·시간'],['salt','농도'],['count','경우의 수'],['prob','확률'],['eq','연립·나이·배수'],['short','과부족']];
 const SKILL=[
-['tf','참·거짓 관계','같은 편인지 모순인지',[['rel','두 진술의 관계',TF.rel,1],['side','편 가르기',TF.side,1],['who','거짓말쟁이 한 명',TF.who,1]]],
+['tf','조건추리','같은 편인지 모순인지',[['rel','두 진술의 관계',TF.rel,1],['side','편 가르기',TF.side,1],['who','거짓말쟁이 한 명',TF.who,1]]],
 ['prop','명제','GSAT 명제, SKCT 명제',[['gsat','GSAT 명제',()=>P([PRP.concl,PRP.prem])(),1],['skct','SKCT 명제',()=>P([PRP.chain,PRP.cant])(),1]]],
 ['card','암산 카드','분수, 제곱, 배수, 조합',[['frac','분수 ↔ 퍼센트',CARD.frac,1],['sq','제곱수',CARD.sq,1],['pow','세제곱과 2의 거듭제곱',()=>CARD.pow(),1],['mult','배수 판정',CARD.mult,1],['comb','순열과 조합 값',CARD.comb,1]]],
 ['code','알파벳 순서','도식추리 문자 규칙',[['num','몇 번째 글자',CODE.num,1],['one','한 글자 이동',CODE.one,1],['add','네 글자 이동',CODE.add,1],['swap','자리 바꿈',CODE.swap,1],['two','두 규칙 연속',CODE.two,1]]],
@@ -182,6 +182,8 @@ const SKILL=[
 ['sm','창의수리','식만 고르기, 답까지 풀기',[...SMT.map(([k,n])=>['e-'+k,n,()=>EQ[P(EQK[k])](),1,'식만 고르기']),...SMT.map(([k,n])=>['f-'+k,n,()=>drill('sm-'+k),0,'답까지 풀기'])]],
 ['sd','자료해석','계산연습, 문제풀이',[['quick','계산연습',()=>calc(P(['frac','pct','grow','share','sig','mul'])),1],['solve','자료해석 문제풀이',()=>drill(P(['sd-read','sd-all','sd-calc'])),0]]],
 ['ss','수열추리','SKCT 수열 규칙',[['op','사칙 반복',()=>drill('ss-op'),1],['rec','앞 수들의 합과 곱',()=>drill('ss-rec'),1],['split','두 수열 섞임',()=>drill('ss-split'),1],['frac','분수 수열',()=>drill('ss-frac'),1],['dec','소수 수열',()=>drill('ss-dec'),1],['pow','거듭제곱',()=>drill('ss-pow'),1]]]];
+// 첫 화면 순서(사용자가 정함). 아홉째 칸은 빈칸
+const ORD=['sd','sm','ss','prop','code','fig','tf','card'];SKILL.sort((a,b)=>ORD.indexOf(a[0])-ORD.indexOf(b[0]));
 const MAP={};for(const[s,sn,,L]of SKILL)for(const[t,n,f,w,g]of L)MAP[s+'.'+t]={s,sn,t,n:g?n+' '+g:n,f,w};
 MAP['sm.eq']={s:'sm',sn:'창의수리',t:'eq',n:'식만 고르기',f:()=>P(EQ)(),old:1};MAP['prop.contra']={s:'prop',sn:'명제',t:'contra',n:'대우',f:PRP.contra,old:1};for(const[t,n]of[['one','한 번 변환'],['two','두 번 변환'],['merge','두 도형 합치기 (예전)'],['which','규칙 맞히기']])MAP['fig.'+t]={s:'fig',sn:'도형 추리',t,n,f:FIG[t],old:1};// 예전 오답에 남아 있을 수 있는 이름
 self.WALK={SKILL:SKILL.map(([id,name,desc,L])=>({id,name,desc,subs:L.map(([t,n,,w,g])=>({id:id+'.'+t,name:n,walk:!!w,g:g||''}))})),MAP,EQN:EQ.length,eqAt:i=>EQ[i],

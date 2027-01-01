@@ -1,4 +1,4 @@
-const V='walk-2027.01.01-46978',F=["./","index.html","style.css","calc.js","data.js","drill.js","fig.js","gen.js","app.js","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"];
+const V='walk-2027.01.01-0d2b8',F=["./","index.html","style.css","calc.js","data.js","drill.js","fig.js","gen.js","app.js","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('walk-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;e.respondWith(caches.open(V).then(c=>c.match(e.request.mode==='navigate'?'./':e.request,{ignoreSearch:true})).then(r=>r||fetch(e.request)))});
