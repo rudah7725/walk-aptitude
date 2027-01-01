@@ -180,7 +180,7 @@ const SKILL=[
 ['code','알파벳 순서','도식추리 문자 규칙',[['num','몇 번째 글자',CODE.num,1],['one','한 글자 이동',CODE.one,1],['add','네 글자 이동',CODE.add,1],['swap','자리 바꿈',CODE.swap,1],['two','두 규칙 연속',CODE.two,1]]],
 ['fig','도형 변환','GSAT 3×3 도형추리',[['gsat','GSAT 도형추리',()=>WFIG.FX[P(['rot','inv','io','add','add','diag'])](),1]]],
 ['sm','창의수리','식만 고르기, 답까지 풀기',[...SMT.map(([k,n])=>['e-'+k,n,()=>EQ[P(EQK[k])](),1,'식만 고르기']),...SMT.map(([k,n])=>['f-'+k,n,()=>drill('sm-'+k),0,'답까지 풀기'])]],
-['sd','자료해석','분수 비교, 퍼센트, 증감률',[['frac','분수 비교',()=>calc('frac'),1],['pct','퍼센트',()=>calc('pct'),1],['grow','증감률',()=>calc('grow'),1],['share','비중·평균',()=>calc('share'),1],['sig','유효숫자 어림',()=>calc('sig'),1],['mul','두 자리 곱셈',()=>calc('mul'),1],['read','표·그래프: 옳은 것 고르기',()=>drill('sd-read'),0],['all','표·그래프: 모두 고르기',()=>drill('sd-all'),0],['calc','자료 계산',()=>drill('sd-calc'),0]]],
+['sd','자료해석','계산연습, 문제풀이',[['quick','계산연습',()=>calc(P(['frac','pct','grow','share','sig','mul'])),1],['solve','자료해석 문제풀이',()=>drill(P(['sd-read','sd-all','sd-calc'])),0]]],
 ['ss','수열추리','SKCT 수열 규칙',[['op','사칙 반복',()=>drill('ss-op'),1],['rec','앞 수들의 합과 곱',()=>drill('ss-rec'),1],['split','두 수열 섞임',()=>drill('ss-split'),1],['frac','분수 수열',()=>drill('ss-frac'),1],['dec','소수 수열',()=>drill('ss-dec'),1],['pow','거듭제곱',()=>drill('ss-pow'),1]]]];
 const MAP={};for(const[s,sn,,L]of SKILL)for(const[t,n,f,w,g]of L)MAP[s+'.'+t]={s,sn,t,n:g?n+' '+g:n,f,w};
 MAP['sm.eq']={s:'sm',sn:'창의수리',t:'eq',n:'식만 고르기',f:()=>P(EQ)(),old:1};MAP['prop.contra']={s:'prop',sn:'명제',t:'contra',n:'대우',f:PRP.contra,old:1};for(const[t,n]of[['one','한 번 변환'],['two','두 번 변환'],['merge','두 도형 합치기 (예전)'],['which','규칙 맞히기']])MAP['fig.'+t]={s:'fig',sn:'도형 변환',t,n,f:FIG[t],old:1};// 예전 오답에 남아 있을 수 있는 이름

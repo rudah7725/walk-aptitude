@@ -14,7 +14,7 @@ const opt=o=>o.px?px(o.px):o.t?`${esc(o.t)}<small>${esc(o.s)}</small>`:rich(o);
 const KEY='walk-apt-1',DEF={st:{},day:{},wrong:[],set:{len:0,z:1}};
 let D;try{D=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'));D.set={...DEF.set,...D.set}}catch{D=structuredClone(DEF)}
 // 2027-01-01에 합친 유형: 예전 기록과 오답을 새 이름으로 옮긴다
-for(const[a,b]of[['prop.concl','prop.gsat'],['prop.prem','prop.gsat'],['prop.chain','prop.skct'],['prop.cant','prop.skct'],...['rot','inv','io','add','diag'].map(t=>['fig.'+t,'fig.gsat'])]){const o=D.st[a];if(o){const n=D.st[b]||{n:0,c:0,ms:0};D.st[b]={...o,...n,n:n.n+o.n,c:n.c+o.c,ms:n.ms+o.ms};delete D.st[a]}for(const w of D.wrong)if(w.q?.k===a)w.q.k=b}
+for(const[a,b]of[['prop.concl','prop.gsat'],['prop.prem','prop.gsat'],['prop.chain','prop.skct'],['prop.cant','prop.skct'],...['rot','inv','io','add','diag'].map(t=>['fig.'+t,'fig.gsat']),...['frac','pct','grow','share','sig','mul'].map(t=>['sd.'+t,'sd.quick']),...['read','all','calc'].map(t=>['sd.'+t,'sd.solve'])]){const o=D.st[a];if(o){const n=D.st[b]||{n:0,c:0,ms:0};D.st[b]={...o,...n,n:n.n+o.n,c:n.c+o.c,ms:n.ms+o.ms};delete D.st[a]}for(const w of D.wrong)if(w.q?.k===a)w.q.k=b}
 D.wrong=D.wrong.filter(w=>W.MAP[w.q?.k]);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}};
 const day=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,0)+'-'+String(d.getDate()).padStart(2,0)};
