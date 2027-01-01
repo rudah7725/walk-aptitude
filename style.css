@@ -34,7 +34,7 @@ h2{font-size:14.5px;margin:26px 0 8px}
 /* 좁은 칸에서도 이름이 한 줄에 들어가게 */
 .g9 b{font-size:14.5px;line-height:1.3;letter-spacing:-.02em}.g9 small{font-size:13px;color:var(--dim);margin-top:2px;font-variant-numeric:tabular-nums}
 .list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.list li{display:grid;min-width:0}
-.list button{display:flex;flex-direction:column;justify-content:space-between;gap:8px;width:100%;min-width:0;min-height:92px;padding:13px 12px;text-align:left;border:1.5px solid var(--grid);border-radius:14px;background:var(--bg)}
+.list button{display:flex;flex-direction:column;justify-content:center;gap:8px;width:100%;min-width:0;min-height:76px;padding:13px 12px;text-align:left;border:1.5px solid var(--grid);border-radius:14px;background:var(--bg)}
 .list button:active{background:var(--vs);border-color:var(--v)}
 .list b{font-size:15.5px;display:block;line-height:1.3;letter-spacing:-.02em}
 .list small{font-size:13px;color:var(--dim)}
@@ -55,7 +55,7 @@ h2{font-size:14.5px;margin:26px 0 8px}
 .top{display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top,0px)) 10px 4px 10px;font-variant-numeric:tabular-nums}
 .top button{min-height:46px;min-width:46px;padding:0 10px;color:var(--dim);font-size:14.5px}.top span{flex:1;text-align:center;font-size:14.5px}
 .top b{display:block;font-size:20px;line-height:1.2}.top small{display:block;font-size:12.5px;line-height:1.3;color:var(--dim);font-weight:400}.top button{flex:none;width:92px;white-space:nowrap;line-height:1.25}.top button:last-child{text-align:right}
-.ex{display:inline-flex;gap:4px;margin:3px 0 1px;vertical-align:middle}.g9 .ex{margin:2px 0 auto}.g9 small{margin-bottom:auto}.ex em{font-style:normal;white-space:nowrap;font-size:11px;font-weight:700;line-height:1;padding:3px 4px;border-radius:4px;background:var(--vs);color:var(--v)}.ex .s{background:var(--reds);color:var(--red)}
+.ex{display:inline-flex;gap:4px;margin:3px 0 1px;vertical-align:middle}.g9 .ex{margin:2px 0 auto}.g9 b{margin-bottom:auto}.ex em{font-style:normal;white-space:nowrap;font-size:11px;font-weight:700;line-height:1;padding:3px 4px;border-radius:4px;background:var(--vs);color:var(--v)}.ex .s{background:var(--reds);color:var(--red)}
 .ans h3 span{float:right;color:var(--ink);font-variant-numeric:tabular-nums}
 .prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;background:var(--v)}
 .q{flex:1;overflow-y:auto;padding:14px 20px;display:flex;flex-direction:column}
@@ -104,3 +104,4 @@ h2{font-size:14.5px;margin:26px 0 8px}
 .fg{display:grid;grid-template-columns:46% 1fr;gap:12px;align-items:start}.fg .b9{width:100%;margin:0}.fg .b9>div{font-size:18px}.fg h3{margin:0 0 6px;font-size:17px;display:flex;justify-content:space-between}.fg h3.x{color:var(--red)}.fg h3.o{color:var(--ok)}.fg h3 span{color:var(--ink);font-variant-numeric:tabular-nums;font-size:14px;align-self:center}
 .fg .all{gap:5px}.fg .all>div{padding:3px 3px 4px}.fg .all em{font-size:12px}.fg .all .px{max-width:40px}.fg .all u{font-size:11px;margin:1px 0 0;line-height:1.2}
 .q.sh .fig h4{margin-top:0}.q.sh .fig .stp{margin:6px 0}.q.sh .fig li{line-height:1.45;padding:2px 0}.q.sh .fig .cue{padding:7px 12px;margin-bottom:6px}
+.note{margin-top:22px;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px}.note b{font-size:15px}
