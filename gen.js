@@ -112,7 +112,7 @@ add(){const L=word(),d=ADD(),R=ad(L,d),back=Math.random()<.35;return back?{stem:
 swap(){const L=word(),[n,p]=P(PERM),R=ap(p,L);return{stem:`${S(L)}에 규칙을 적용하면?`,body:[{k:'rule',v:[['자리 바꿈',n]]}],...mc(S(R),SH(PERM).map(x=>S(ap(x[1],L)))),cols:2,cue:'첫 자리에 오는 글자 하나로 선지부터 지우기',fast:[`첫 자리는 ${j(R[0],'이','가')} 된다.`,`**${S(R)}**`]}},
 two(){const L=word(),[n,p]=P(PERM),d=ADD(),first=Math.random()<.5,M=first?ap(p,L):ad(L,d),R=first?ad(M,d):ap(p,M),W=first?ap(p,ad(L,d)):ad(ap(p,L),d),v=[['자리 바꿈',n],['각 자리',d.map(sg).join('  ')]];if(!first)v.reverse();return{stem:`${S(L)}에 두 규칙을 차례로 적용하면?`,body:[{k:'rule',v}],...mc(S(R),[S(W),S(ap(inv(p),first?ad(L,d):M)),...off(R)]),cols:2,cue:'첫 자리만 끝까지 따라가고 선지부터 지우기',fast:[`${S(L)} → ${S(M)} → **${S(R)}**`],trap:S(W)!==S(R)?`규칙 순서를 바꾸면 ${S(W)}가 된다.`:''}}};
 
-/* ───── 도형 변환 ───── */
+/* ───── 도형 추리 ───── */
 const G3=f=>[0,1,2].map(r=>[0,1,2].map(k=>f(r,k)).join('')),gs=g=>g.join('/');
 const OP={cw:['시계 방향 90° 회전',g=>G3((r,k)=>g[2-k][r]),'맨 왼쪽 줄을 아래에서 위로 읽으면 새 윗줄'],ccw:['시계 반대 방향 90° 회전',g=>G3((r,k)=>g[k][2-r]),'맨 오른쪽 줄을 위에서 아래로 읽으면 새 윗줄'],half:['180° 회전',g=>G3((r,k)=>g[2-r][2-k]),'맨 아랫줄을 거꾸로 읽으면 새 윗줄'],lr:['좌우 뒤집기',g=>G3((r,k)=>g[r][2-k]),'가운데 세로줄은 그대로, 양옆만 바뀐다'],ud:['상하 뒤집기',g=>G3((r,k)=>g[2-r][k]),'가운데 가로줄은 그대로, 위아래만 바뀐다'],inv:['색 반전',g=>G3((r,k)=>g[r][k]==='1'?'0':'1'),'검은 칸 수가 9에서 뺀 수로 바뀐다']};
 const does=k=>k==='lr'?'좌우로 뒤집은':k==='ud'?'상하로 뒤집은':OP[k][0]+'한';
@@ -178,12 +178,12 @@ const SKILL=[
 ['prop','명제','GSAT 명제, SKCT 명제',[['gsat','GSAT 명제',()=>P([PRP.concl,PRP.prem])(),1],['skct','SKCT 명제',()=>P([PRP.chain,PRP.cant])(),1]]],
 ['card','암산 카드','분수, 제곱, 배수, 조합',[['frac','분수 ↔ 퍼센트',CARD.frac,1],['sq','제곱수',CARD.sq,1],['pow','세제곱과 2의 거듭제곱',()=>CARD.pow(),1],['mult','배수 판정',CARD.mult,1],['comb','순열과 조합 값',CARD.comb,1]]],
 ['code','알파벳 순서','도식추리 문자 규칙',[['num','몇 번째 글자',CODE.num,1],['one','한 글자 이동',CODE.one,1],['add','네 글자 이동',CODE.add,1],['swap','자리 바꿈',CODE.swap,1],['two','두 규칙 연속',CODE.two,1]]],
-['fig','도형 변환','GSAT 3×3 도형추리',[['gsat','GSAT 도형추리',()=>WFIG.FX[P(['rot','inv','io','add','add','diag'])](),1]]],
+['fig','도형 추리','GSAT 3×3 도형추리',[['gsat','도형 추리',()=>WFIG.FX[P(['rot','inv','io','add','add','diag'])](),1]]],
 ['sm','창의수리','식만 고르기, 답까지 풀기',[...SMT.map(([k,n])=>['e-'+k,n,()=>EQ[P(EQK[k])](),1,'식만 고르기']),...SMT.map(([k,n])=>['f-'+k,n,()=>drill('sm-'+k),0,'답까지 풀기'])]],
 ['sd','자료해석','계산연습, 문제풀이',[['quick','계산연습',()=>calc(P(['frac','pct','grow','share','sig','mul'])),1],['solve','자료해석 문제풀이',()=>drill(P(['sd-read','sd-all','sd-calc'])),0]]],
 ['ss','수열추리','SKCT 수열 규칙',[['op','사칙 반복',()=>drill('ss-op'),1],['rec','앞 수들의 합과 곱',()=>drill('ss-rec'),1],['split','두 수열 섞임',()=>drill('ss-split'),1],['frac','분수 수열',()=>drill('ss-frac'),1],['dec','소수 수열',()=>drill('ss-dec'),1],['pow','거듭제곱',()=>drill('ss-pow'),1]]]];
 const MAP={};for(const[s,sn,,L]of SKILL)for(const[t,n,f,w,g]of L)MAP[s+'.'+t]={s,sn,t,n:g?n+' '+g:n,f,w};
-MAP['sm.eq']={s:'sm',sn:'창의수리',t:'eq',n:'식만 고르기',f:()=>P(EQ)(),old:1};MAP['prop.contra']={s:'prop',sn:'명제',t:'contra',n:'대우',f:PRP.contra,old:1};for(const[t,n]of[['one','한 번 변환'],['two','두 번 변환'],['merge','두 도형 합치기 (예전)'],['which','규칙 맞히기']])MAP['fig.'+t]={s:'fig',sn:'도형 변환',t,n,f:FIG[t],old:1};// 예전 오답에 남아 있을 수 있는 이름
+MAP['sm.eq']={s:'sm',sn:'창의수리',t:'eq',n:'식만 고르기',f:()=>P(EQ)(),old:1};MAP['prop.contra']={s:'prop',sn:'명제',t:'contra',n:'대우',f:PRP.contra,old:1};for(const[t,n]of[['one','한 번 변환'],['two','두 번 변환'],['merge','두 도형 합치기 (예전)'],['which','규칙 맞히기']])MAP['fig.'+t]={s:'fig',sn:'도형 추리',t,n,f:FIG[t],old:1};// 예전 오답에 남아 있을 수 있는 이름
 self.WALK={SKILL:SKILL.map(([id,name,desc,L])=>({id,name,desc,subs:L.map(([t,n,,w,g])=>({id:id+'.'+t,name:n,walk:!!w,g:g||''}))})),MAP,EQN:EQ.length,eqAt:i=>EQ[i],
  make(id){for(let i=0;i<3000;i++)try{const q=MAP[id].f();q.k=id;return q}catch(e){if(e!==0)throw e}throw Error(id+' 만들지 못함')}};
 }
