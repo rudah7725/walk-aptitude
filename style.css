@@ -4,12 +4,13 @@
 
 
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0}
+/* 화면 자체는 고정하고 안쪽만 넘긴다. 아이폰에서 100dvh와 창 높이가 어긋나 생기는 스크롤을 막는다 */
+html,body{height:100%;margin:0;overflow:hidden}body{position:fixed;inset:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.55 "Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%;touch-action:manipulation;overscroll-behavior:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 button:focus-visible{outline:3px solid var(--v);outline-offset:2px}
 h1,h2,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
-#app{max-width:560px;margin:auto;height:100dvh;display:flex;flex-direction:column}
+#app{max-width:560px;margin:auto;height:100%;display:flex;flex-direction:column}
 .pg{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(18px + env(safe-area-inset-top,0px)) 18px 28px}
 h1{font-size:26px;line-height:1.25;letter-spacing:-.02em}
 h2{font-size:16px;margin:26px 0 8px}
@@ -24,8 +25,8 @@ h2{font-size:16px;margin:26px 0 8px}
 .hero b{display:block;font-size:21px;line-height:1.3}.hero span{font-size:14.5px;opacity:.9}
 .hero svg{flex:none}
 /* 첫 화면 3x3 */
-.hm{display:flex;flex-direction:column;padding-bottom:18px}
-.g9{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,minmax(108px,1fr));gap:10px;margin-top:16px;max-height:620px}
+.hm{display:flex;flex-direction:column;padding-bottom:18px;overflow:hidden}.hm>*{flex-shrink:0}
+.g9{flex:1 1 0!important;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px;max-height:620px}
 .g9 button{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1.5px solid var(--grid);border-radius:14px;padding:8px 4px;background:var(--bg)}
 .g9 button:active{background:var(--vs);border-color:var(--v)}
 .g9>button>i{font-style:normal;height:42px;display:grid;place-items:center;color:var(--v);font-size:22px;font-weight:700;white-space:nowrap}
@@ -96,3 +97,4 @@ h2{font-size:16px;margin:26px 0 8px}
 .os[data-b9] button{position:relative;min-height:84px;padding:6px 6px 6px 18px}.os[data-b9] .px{max-width:66px;height:auto}.os[data-b9] em,.all em{font-style:normal;font-size:15px;font-weight:500;color:var(--dim)}.os[data-b9] em{position:absolute;left:8px;top:5px}.os[data-b9][data-c] .skip{grid-column:auto;min-height:84px;padding:6px}.all em{display:block;line-height:1.1}
 .stp{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0}.stp .px{width:min(25vw,96px);height:auto}.stp span{text-align:center;font-weight:700;font-size:20px;line-height:1.2}.stp small{display:block;font-weight:400;font-size:13.5px;color:var(--dim);white-space:nowrap}
 @media(max-height:600px){.b9{margin-top:8px}.os[data-b9] button,.os[data-b9][data-c] .skip{min-height:66px}.os[data-b9] .px{max-width:52px}}
+@media(max-height:520px){.hm .dim{display:none}.g9{gap:6px}.g9 button{padding:4px 2px}.g9>button>i{height:28px;font-size:18px}.g9 svg{height:24px}}
